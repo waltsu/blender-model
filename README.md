@@ -3,6 +3,8 @@
 This project models soup heating in a high-power blender via blade-induced
 mechanical dissipation.
 
+![Blender soup heating output](figure.png)
+
 ## Physics
 The model solves:
 
