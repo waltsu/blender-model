@@ -15,3 +15,11 @@ where dissipation efficiency depends on blade size, RPM, and viscosity.
 ```bash
 pip install -r requirements.txt
 python main.py
+```
+
+## Tests
+
+```bash
+pip install -r requirements.txt
+pytest
+```
