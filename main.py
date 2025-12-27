@@ -12,10 +12,10 @@ def main():
     mass_kg = soup_volume_l * density_kg_per_l
 
     blade_radius_m = 0.06        # 6 cm
-    rpm = 22000
+    rpm = 20000
     viscosity_pa_s = 0.002       # thicker than water
 
-    motor_power_w = 1500.0
+    motor_power_w = 2000.0
     heat_capacity = 4200.0       # J/kg/K
 
     h_w_per_m2_k = 60.0
@@ -24,7 +24,7 @@ def main():
     ambient_temp_c = 20.0
     initial_temp_c = 20.0
 
-    t_max_s = 1 * 60 * 60 * 24
+    t_max_s = 10 * 60
     dt_s = 0.5
 
     # -----------------------------

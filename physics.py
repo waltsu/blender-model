@@ -27,4 +27,11 @@ def dissipation_efficiency(
         0.2 * viscosity_factor
     )
 
-    return float(np.clip(eta, 0.05, 0.9))
+    # At very low RPM the coupling drops sharply; apply a smooth attenuation.
+    rpm_ref = 2000.0
+    rpm_factor = (rpm / rpm_ref) ** 2
+    rpm_factor = rpm_factor / (1.0 + rpm_factor)
+
+    eta = eta * rpm_factor
+
+    return float(np.clip(eta, 0.0, 0.9))
