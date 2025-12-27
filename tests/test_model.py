@@ -158,7 +158,10 @@ def test_converges_to_theoretical_steady_state():
     h = 50.0
     A = 0.05
     T_ambient = 20.0
+    T_boiling = 100.0
+    tol = 1.0
 
+    # theoretical steady state for linear model (no phase change)
     T_inf = T_ambient + P / (h * A)
 
     _, temps = simulate_temperature(
@@ -174,7 +177,17 @@ def test_converges_to_theoretical_steady_state():
         dt_s=1.0,
     )
 
-    assert abs(temps[-1] - T_inf) < 1.0
+    sim_T_final = float(temps[-1])
+    sim_T_max = float(np.max(temps))
+
+    if T_inf <= T_boiling + tol:
+        # regime where linear steady-state prediction is valid
+        assert abs(sim_T_final - T_inf) < 1.0
+    else:
+        # boiling/phase-change dominates: temperature should not exceed boiling
+        assert sim_T_max <= T_boiling + 1e-6
+        # and final temperature should be close to boiling (plateau)
+        assert abs(sim_T_final - T_boiling) < 1.0
 
 
 def test_time_step_independence():
